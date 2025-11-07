@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- CarPlay entitlement - Requires Apple approval -->
+	<!-- Uncomment after receiving CarPlay entitlement approval from Apple -->
+	<!-- Request at: https://developer.apple.com/contact/carplay/ -->
+	<!-- <key>com.apple.developer.carplay-audio</key>
+	<true/> -->
+</dict>
+</plist>
