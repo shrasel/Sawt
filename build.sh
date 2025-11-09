@@ -14,14 +14,16 @@ cd "$PROJECT_DIR"
 
 # Clean build folder
 echo "🧹 Cleaning build folder..."
-xcodebuild clean -scheme Sawt -quiet
+xcodebuild clean -project Sawt.xcodeproj -scheme Sawt -quiet 2>/dev/null || true
 
 # Build for simulator
 echo "🔨 Building for iOS Simulator..."
 xcodebuild build \
+    -project Sawt.xcodeproj \
     -scheme Sawt \
     -sdk iphonesimulator \
     -destination 'platform=iOS Simulator,name=iPhone 17' \
+    CODE_SIGNING_ALLOWED=NO \
     -quiet
 
 if [ $? -eq 0 ]; then

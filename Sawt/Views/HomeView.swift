@@ -242,11 +242,11 @@ struct HomeOptionCard: View {
                 // Icon
                 Image(systemName: icon)
                     .font(.system(size: 40))
-                    .foregroundColor(isEnabled ? color : Theme.Colors.mediumGray)
+                    .foregroundColor(isEnabled ? color : Theme.Colors.secondaryText)
                     .frame(width: 70, height: 70)
                     .background(
                         Circle()
-                            .fill(isEnabled ? color.opacity(0.15) : Theme.Colors.lightGray)
+                            .fill(isEnabled ? color.opacity(0.15) : Theme.Colors.strokeLight)
                     )
                 
                 // Text content
@@ -266,13 +266,13 @@ struct HomeOptionCard: View {
                 if isEnabled {
                     Image(systemName: "chevron.right")
                         .font(.system(size: 16, weight: .semibold))
-                        .foregroundColor(Theme.Colors.mediumGray)
+                        .foregroundColor(Theme.Colors.tertiaryText)
                 }
             }
             .padding(Theme.Spacing.lg)
             .frame(height: 100)
             .contentShape(Rectangle()) // Better tap area
-            .background(Theme.Colors.secondaryBackground)
+            .background(Theme.Colors.surface)
             .cornerRadius(Theme.CornerRadius.lg)
             .shadow(color: Color.black.opacity(0.08), radius: 8, x: 0, y: 4)
         }

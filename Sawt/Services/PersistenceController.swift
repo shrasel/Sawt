@@ -176,4 +176,15 @@ extension PersistenceController {
         
         return (Int(history.surahNumber), Int(history.ayahNumber))
     }
+    
+    /// Fetch recent playback history
+    func fetchRecentHistory(limit: Int = 5) -> [PlaybackHistoryEntity] {
+        let context = container.viewContext
+        
+        let fetchRequest: NSFetchRequest<PlaybackHistoryEntity> = PlaybackHistoryEntity.fetchRequest()
+        fetchRequest.sortDescriptors = [NSSortDescriptor(key: "lastPlayedAt", ascending: false)]
+        fetchRequest.fetchLimit = limit
+        
+        return (try? context.fetch(fetchRequest)) ?? []
+    }
 }

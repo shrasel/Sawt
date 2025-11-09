@@ -207,6 +207,15 @@ class AudioPlayerManager: NSObject, ObservableObject {
     func playAyah(_ ayah: AudioAyah) async {
         self.currentAyah = ayah
         
+        // Save to playback history
+        if let surah = currentSurah {
+            PersistenceController.shared.updatePlaybackHistory(
+                surahNumber: surah.number,
+                ayahNumber: ayah.numberInSurah,
+                position: 0
+            )
+        }
+        
         // Check cache first for instant playback
         if let cachedURL = await audioCache.getCachedAudioURL(for: ayah.audio) {
             setupPlayer(with: cachedURL)
